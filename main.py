@@ -36,6 +36,29 @@ def print_progress(message, status='info'):
     print(f"{color}[{status.upper()}] {message}{Style.RESET_ALL}")
 
 
+def run_audit(url, max_pages=3):
+    
+    # Crawl website
+    crawler = Crawler(
+        start_url=url,
+        max_pages=max_pages
+    )
+
+    pages_data = crawler.crawl()
+
+    if not pages_data:
+        return None
+
+    # SEO Audit
+    auditor = SEOAuditor()
+
+    audit_results = auditor.audit_site(
+        pages_data,
+        {}
+    )
+
+    return audit_results
+
 def main():
     parser = argparse.ArgumentParser(
         description='Automated SEO Audit Tool - Crawls sites and produces technical SEO reports'
